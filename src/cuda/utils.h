@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 
 #ifdef CT2_USE_HIP
@@ -107,6 +108,19 @@ namespace ctranslate2 {
     int get_gpu_count();
     bool has_gpu();
     const cudaDeviceProp& get_device_properties(int device = -1);
+    bool get_gpu_pci_id(int device, uint16_t& vendor_id, uint16_t& device_id);
+    bool is_known_no_tensor_cores_pci_id(uint16_t vendor_id, uint16_t device_id);
+    bool gpu_supports_int8_for(int major, int minor);
+    bool gpu_has_int8_tensor_cores_for(int major,
+                                       int minor,
+                                       bool has_pci_id,
+                                       uint16_t vendor_id,
+                                       uint16_t device_id);
+    bool gpu_has_fp16_tensor_cores_for(int major,
+                                       int minor,
+                                       bool has_pci_id,
+                                       uint16_t vendor_id,
+                                       uint16_t device_id);
     bool gpu_supports_int8(int device = -1);
     bool gpu_has_int8_tensor_cores(int device = -1);
     bool gpu_has_fp16_tensor_cores(int device = -1);
